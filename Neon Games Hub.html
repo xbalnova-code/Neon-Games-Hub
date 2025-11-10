@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Game Hub</title>
+
+  <!-- Fuente Orbitron -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Estilos generales --- */
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Orbitron', sans-serif;
+      background: #000;
+      color: #fff;
+      height: 100%;
+    }
+
+    /* --- Fondo Aurora (canvas) --- */
+    canvas#aurora {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* --- Encabezado --- */
+    header {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      margin-top: 30px;
+      font-size: 2em;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-shadow: 0 0 8px #00ffff, 0 0 20px #ff00ff, 0 0 30px #00ffcc;
+      animation: neonPulse 3s infinite alternate;
+    }
+
+    @keyframes neonPulse {
+      from { text-shadow: 0 0 8px #00ffff, 0 0 20px #ff00ff, 0 0 30px #00ffcc; }
+      to { text-shadow: 0 0 20px #ff00ff, 0 0 40px #00ffff, 0 0 60px #00ffcc; }
+    }
+
+    /* --- Contenedor de lista --- */
+    .game-list {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 80px;
+      padding-bottom: 40px;
+    }
+
+    /* --- Elemento de juego (Minimal Glow) --- */
+    .game-item {
+      margin: 15px 0;
+      padding: 15px 25px;
+      width: 80%;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      border-radius: 10px;
+      text-align: center;
+      font-size: 1.1em;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(0,255,255,0.1);
+    }
+
+    .game-item:hover, .game-item:active {
+      box-shadow: 0 0 20px #00ffff, 0 0 40px #ff00ff;
+      border-color: #00ffff;
+      transform: scale(1.03);
+    }
+
+    .game-item a {
+      color: #00ffff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .game-item a:hover {
+      color: #ff00ff;
+      text-shadow: 0 0 10px #ff00ff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondo animado -->
+  <canvas id="aurora"></canvas>
+
+  <!-- Encabezado -->
+  <header>NEON GAME HUB</header>
+
+  <!-- Lista de juegos -->
+  <div class="game-list">
+    <div class="game-item">
+      Skilsong v1.1.1 — 
+      <a href="https://www.mediafire.com/file/jn9lxublpp57nbl/Silksong-v1.1.1ByRichardGames.apk/file" target="_blank">
+        Descargar
+      </a>
+    </div>
+  </div>
+
+  <!-- Script: animación del fondo Aurora -->
+  <script>
+    const canvas = document.getElementById('aurora');
+    const ctx = canvas.getContext('2d');
+    let w, h;
+    const colors = ['#00ffff', '#ff00ff', '#00ffcc', '#ff0080'];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const auroras = [];
+    for (let i = 0; i < 20; i++) {
+      auroras.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 200 + 100,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        s: Math.random() * 0.002 + 0.001
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      auroras.forEach(a => {
+        const grad = ctx.createRadialGradient(a.x, a.y, 0, a.x, a.y, a.r);
+        grad.addColorStop(0, a.c + '88');
+        grad.addColorStop(1, '#00000000');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fill();
+        a.x += Math.sin(Date.now() * a.s) * 0.5;
+        a.y += Math.cos(Date.now() * a.s) * 0.3;
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+
+</body>
+</html>
